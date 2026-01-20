@@ -1,0 +1,125 @@
+‎<!DOCTYPE html><html lang="en">
+‎<head>
+‎  <meta charset="UTF-8" />
+‎  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+‎  <title>Happy Birthday ❤️</title>
+‎  <style>
+‎    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+‎    body {
+‎      margin: 0;
+‎      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+‎      color: white;
+‎      text-align: center;
+‎      overflow-x: hidden;
+‎    }
+‎    .container {
+‎      min-height: 100vh;
+‎      display: flex;
+‎      flex-direction: column;
+‎      justify-content: center;
+‎      align-items: center;
+‎      padding: 20px;
+‎    }
+‎    h1 {
+‎      font-size: 3rem;
+‎      margin-bottom: 10px;
+‎      animation: fadeIn 2s ease;
+‎    }
+‎    h2 {
+‎      font-weight: 300;
+‎      animation: fadeIn 3s ease;
+‎    }
+‎    .card {
+‎      background: rgba(255,255,255,0.15);
+‎      padding: 25px;
+‎      border-radius: 20px;
+‎      max-width: 500px;
+‎      margin-top: 30px;
+‎      animation: slideUp 2s ease;
+‎      backdrop-filter: blur(10px);
+‎    }
+‎    .btn {
+‎      margin-top: 20px;
+‎      padding: 12px 30px;
+‎      border: none;
+‎      border-radius: 30px;
+‎      background: white;
+‎      color: #ff416c;
+‎      font-size: 1rem;
+‎      cursor: pointer;
+‎      transition: 0.3s;
+‎    }
+‎    .btn:hover { transform: scale(1.1); }
+‎    .hidden { display: none; }
+‎    .hearts {
+‎      position: fixed;
+‎      top: 0; left: 0;
+‎      width: 100%; height: 100%;
+‎      pointer-events: none;
+‎      overflow: hidden;
+‎    }
+‎    .heart {
+‎      position: absolute;
+‎      bottom: -20px;
+‎      font-size: 20px;
+‎      animation: float 6s linear infinite;
+‎    }
+‎    @keyframes float {
+‎      0% { transform: translateY(0); opacity: 1; }
+‎      100% { transform: translateY(-100vh); opacity: 0; }
+‎    }
+‎    @keyframes fadeIn {
+‎      from { opacity: 0; }
+‎      to { opacity: 1; }
+‎    }
+‎    @keyframes slideUp {
+‎      from { transform: translateY(40px); opacity: 0; }
+‎      to { transform: translateY(0); opacity: 1; }
+‎    }
+‎  </style>
+‎</head>
+‎<body>
+‎  <audio id="bgMusic" autoplay loop>
+‎    <source src="betab-sa-muhabbat.mp3" type="audio/mpeg">
+‎  </audio>  <div class="container">
+‎    <h1>🎉 Happy Birthday 🎉</h1>
+‎    <button class="btn" onclick="toggleMusic()">🔊 Play / Pause Music</button>
+‎    <h2>Happy Birthday Ismail 💖</h2><div class="card">
+‎  <p id="msg1">
+‎    Happy my rasamalai jaisa dost 🍰💛✨<br><br>Today isn’t just your birthday… it’s the day the world became brighter because YOU were born 🌙✨
+‎  </p>
+‎  <button class="btn" onclick="nextMessage()">Tap for a Surprise 🎁</button>
+‎  <p id="msg2" class="hidden">
+‎    I made this little website just to see you smile 😊
+‎  </p>
+‎  <p id="msg3" class="hidden">
+‎    You mean more to me than words can explain ❤️
+‎  </p>
+‎  <p id="msg4" class="hidden" style="font-size:1.2rem; margin-top:15px;">
+‎    💌 Will you let me stay in your life and make you smile like this… always?
+‎  </p>
+‎</div>
+‎  </div>  <div class="hearts" id="hearts"></div>  <script>
+‎    let step = 0;
+‎    function nextMessage() {
+‎      step++;
+‎      if (step === 1) document.getElementById('msg2').classList.remove('hidden');
+‎      if (step === 2) document.getElementById('msg3').classList.remove('hidden');
+‎      if (step === 3) document.getElementById('msg4').classList.remove('hidden');
+‎    }
+‎    function createHeart() {
+‎      const heart = document.createElement('div');
+‎      heart.className = 'heart';
+‎      heart.innerHTML = '❤️';
+‎      heart.style.left = Math.random() * 100 + 'vw';
+‎      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+‎      document.getElementById('hearts').appendChild(heart);
+‎      setTimeout(() => heart.remove(), 8000);
+‎    }
+‎    setInterval(createHeart, 300);
+‎    function toggleMusic() {
+‎      const music = document.getElementById('bgMusic');
+‎      if (music.paused) music.play(); else music.pause();
+‎    }
+‎  </script></body>
+‎</html>
